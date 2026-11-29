@@ -7,6 +7,12 @@ export default function App() {
 
 
   const [data, setData] = useState([])
+  const [status, setStatus] = useState("all")
+
+  const visible =
+    status === "all"
+      ? data
+      : data.filter((ai) => ai.status === status)
 
   useEffect(() => {
     async function GetAI() {
@@ -69,11 +75,20 @@ export default function App() {
                   </div>
                 </div>
 
+
+                <select value={status} onChange={(e) => setStatus(e.target.value)}>
+                  <option value="all">all</option>
+                  <option value="queued">queued</option>
+                  <option value="running">running</option>
+                  <option value="succeeded">succeeded</option>
+                  <option value="failed">failed</option>
+                </select>
+
                 <hr className="w-full" />
                 <div className="grid grid-cols-4 gap-5 mt-5 ">
-                  {data.length > 0 ? (
-                    data.map((ai, index) => (
-                      <Link to={`/runs/${ai.id}`} key={ai.id ?? index}>
+                  {visible.length > 0 ? (
+                    visible.map((ai) => (
+                      <Link to={`/runs/${ai.id}`} key={ai.id}>
                         <div className=" rounded-3xl p-5  w-70 h-40 border-2 border-[#061A33] transition duration-300 ease-in-out hover:bg-[#061A33] hover:-translate-y-0.5 hover:shadow-lg hover:text-white  ">
                           <p className="font-bold text-2xl">{ai.id}</p>
                           <div className="mt-4">
@@ -85,7 +100,7 @@ export default function App() {
                       </Link>
                     ))
                   ) : (
-                    <p>Ошибка загрузки данных</p>
+                    <p>{data.length > 0 ? "Ничего не найдено" : "Ошибка загрузки данных"}</p>
                   )}
                 </div>
               </div>
