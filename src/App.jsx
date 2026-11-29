@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { Link, Route, Routes } from "react-router"
-import AIpage from "./AIpage"
+import AIpage from "./Startedpage"
 import { Skeleton } from "@/components/ui/skeleton"
 
 
@@ -17,7 +17,7 @@ export default function App() {
       : data.filter((ai) => ai.status === status)
 
   useEffect(() => {
-    async function GetAI() {
+    async function GetAgent() {
       try {
         const response = await fetch('/api/runs')
         const getresp = await response.json()
@@ -27,16 +27,16 @@ export default function App() {
         setLoading(false)
       }
     }
-    GetAI()
+    GetAgent()
   }, [])
 
   return (
-    <div className=" px-10  ">
+    <div className=" px-4 md:px-10  ">
       <Routes>
         <Route path="/" element={
           <>
-            <div className="flex  rounded-2xl border-4 border-white ">
-              <div className="w-56 shrink-0 border-r border-[#485566] p-4">
+            <div className="flex flex-col md:flex-row rounded-2xl border-4 border-white ">
+              <div className="hidden md:block w-56 shrink-0 border-r border-[#485566] p-4">
                 <p className="text-3xl font-bold ">WorkSpace</p>
                 <div className="text-xl py-3 mt-10 ">
                   <div>
@@ -48,7 +48,6 @@ export default function App() {
                     <hr />
                   </div>
                   <div>
-
                     <p className="mt-5">Prevews</p>
                   </div>
                   <div>
@@ -66,7 +65,7 @@ export default function App() {
                 <div>
                   <div className="flex justify-between">
                     <div>
-                      <p className="text-2xl text-[#FCFAF9] mb-5 ">Project / Web-platform </p>
+                      <p className="text-2xl text-gray-400 mb-5 ">Project / Web-platform </p>
                     </div>
                     <div className="w-30 h-10 border border-white rounded-2xl bg-[#F7F6F4]
               transition duration-300 ease-in-out  hover:-translate-y-0.5">
@@ -79,8 +78,6 @@ export default function App() {
                     <p className="text-xl text-gray-400 mb-5 ">RECENT RUNS</p>
                   </div>
                 </div>
-
-
                 <select value={status} onChange={(e) => setStatus(e.target.value)}>
                   <option value="all">all</option>
                   <option value="queued">queued</option>
