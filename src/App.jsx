@@ -26,6 +26,30 @@ export default function App() {
             <div className="flex  rounded-2xl border-4 border-white ">
               <div className="w-56 shrink-0 border-r border-[#485566] p-4">
                 <p className="text-3xl font-bold ">WorkSpace</p>
+                <div className="text-xl py-3 mt-10 ">
+                  <div>
+
+                    <p>Project</p>
+                  </div>
+                  <div>
+                    <hr />
+                    <p className="mt-5">Devbosex</p>
+                    <hr />
+                  </div>
+                  <div>
+
+                    <p className="mt-5">Prevews</p>
+                  </div>
+                  <div>
+                    <hr />
+                    <p className="py-5">Snapshots</p>
+                    <hr />
+                  </div>
+                  <div>
+                    <p>Settings</p>
+                  </div>
+                </div>
+
               </div>
               <div className="flex-1 p-4">
                 <div>
