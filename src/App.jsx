@@ -63,7 +63,7 @@ export default function App() {
               </div>
               <div className="flex-1 p-4">
                 <div>
-                  <div className="flex justify-between">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-center">
                     <div>
                       <p className="text-2xl text-gray-400 mb-5 ">Project / Web-platform </p>
                     </div>
@@ -79,15 +79,16 @@ export default function App() {
                   </div>
                 </div>
 
-                <select value={status} onChange={(e) => setStatus(e.target.value)}>
-                  <option value="all">all</option>
-                  <option value="queued">queued</option>
-                  <option value="running">running</option>
-                  <option value="succeeded">succeeded</option>
-                  <option value="failed">failed</option>
-                </select>
-                <div>
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <select value={status} onChange={(e) => setStatus(e.target.value)}>
+                    <option value="all">all</option>
+                    <option value="queued">queued</option>
+                    <option value="running">running</option>
+                    <option value="succeeded">succeeded</option>
+                    <option value="failed">failed</option>
+                  </select>
                   <input
+                    className="w-full sm:w-64"
                     type="text"
                     value={query}
                     placeholder="поиск по названию"
@@ -95,12 +96,12 @@ export default function App() {
                   />
                 </div>
                 <hr className="w-full" />
-                <div className="grid grid-cols-4 gap-5 mt-5 ">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-5 ">
                   {loading ? (
                     Array.from({ length: 8 }).map((_, index) => (
                       <div
                         key={index}
-                        className="rounded-3xl p-5 w-70 h-40 border-2 border-[#061A33] flex flex-col gap-2"
+                        className="rounded-3xl p-5 w-full h-40 border-2 border-[#061A33] flex flex-col gap-2"
                       >
                         <Skeleton className="h-8 w-32" />
                         <div className="mt-4 flex flex-col gap-2">
@@ -113,7 +114,7 @@ export default function App() {
                   ) : visible.length > 0 ? (
                     visible.map((ai) => (
                       <Link to={`/runs/${ai.id}`} key={ai.id}>
-                        <div className=" rounded-3xl p-5  w-70 h-40 border-2 border-[#061A33] transition duration-300 ease-in-out hover:bg-[#061A33] hover:-translate-y-0.5 hover:shadow-lg hover:text-white  ">
+                        <div className=" rounded-3xl p-5 w-full h-40 border-2 border-[#061A33] transition duration-300 ease-in-out hover:bg-[#061A33] hover:-translate-y-0.5 hover:shadow-lg hover:text-white  ">
                           <p className="font-bold text-2xl">{ai.id}</p>
                           <div className="mt-4">
                             <p className="text-xl">{ai.name}</p>
