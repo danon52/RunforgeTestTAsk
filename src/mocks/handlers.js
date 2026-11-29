@@ -1,8 +1,6 @@
 import { http, HttpResponse } from "msw"
 
-export const hadlers = [
-  http.get('/api/runs', () => {
-    return HttpResponse.json([
+const runs = [
       {
         id: "run_1042",
         name: "CI / build and test",
@@ -140,7 +138,17 @@ export const hadlers = [
           "ERROR: package-lock.json: no such file",
         ],
       },
-    ])
-  })
+]
 
+export const hadlers = [
+  http.get('/api/runs', () => {
+    return HttpResponse.json(runs)
+  }),
+  http.get('/api/runs/:id', ({ params }) => {
+    const one = runs.find((item) => item.id === params.id)
+    if (!one) {
+      return HttpResponse.json({ message: 'not found' }, { status: 404 })
+    }
+    return HttpResponse.json(one)
+  }),
 ]

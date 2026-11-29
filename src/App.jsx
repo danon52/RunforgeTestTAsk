@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link, Route, Routes } from "react-router"
 import AIpage from "./AIpage"
+import { Skeleton } from "@/components/ui/skeleton"
 
 
 export default function App() {
@@ -8,6 +9,7 @@ export default function App() {
 
   const [data, setData] = useState([])
   const [status, setStatus] = useState("all")
+  const [loading, setLoading] = useState(true)
 
   const visible =
     status === "all"
@@ -16,13 +18,17 @@ export default function App() {
 
   useEffect(() => {
     async function GetAI() {
-      const response = await fetch('http://localhost:3001/runs')
-      const getresp = await response.json()
-      setData(getresp)
+      try {
+        const response = await fetch('/api/runs')
+        const getresp = await response.json()
+        await new Promise((resolve) => setTimeout(resolve, 1000))
+        setData(getresp)
+      } finally {
+        setLoading(false)
+      }
     }
     GetAI()
   }, [])
-  console.log(data)
 
   return (
     <div className=" px-10  ">
@@ -34,7 +40,6 @@ export default function App() {
                 <p className="text-3xl font-bold ">WorkSpace</p>
                 <div className="text-xl py-3 mt-10 ">
                   <div>
-
                     <p>Project</p>
                   </div>
                   <div>
@@ -86,7 +91,21 @@ export default function App() {
 
                 <hr className="w-full" />
                 <div className="grid grid-cols-4 gap-5 mt-5 ">
-                  {visible.length > 0 ? (
+                  {loading ? (
+                    Array.from({ length: 8 }).map((_, index) => (
+                      <div
+                        key={index}
+                        className="rounded-3xl p-5 w-70 h-40 border-2 border-[#061A33] flex flex-col gap-2"
+                      >
+                        <Skeleton className="h-8 w-32" />
+                        <div className="mt-4 flex flex-col gap-2">
+                          <Skeleton className="h-4 w-full" />
+                          <Skeleton className="h-4 w-full" />
+                          <Skeleton className="h-4 w-3/4" />
+                        </div>
+                      </div>
+                    ))
+                  ) : visible.length > 0 ? (
                     visible.map((ai) => (
                       <Link to={`/runs/${ai.id}`} key={ai.id}>
                         <div className=" rounded-3xl p-5  w-70 h-40 border-2 border-[#061A33] transition duration-300 ease-in-out hover:bg-[#061A33] hover:-translate-y-0.5 hover:shadow-lg hover:text-white  ">
@@ -94,7 +113,18 @@ export default function App() {
                           <div className="mt-4">
                             <p className="text-xl">{ai.name}</p>
                             <p className="text-xl">{ai.repository}</p>
-                            <p className="text-xl">{ai.status}</p>
+                            <div className="flex items-center">
+                              <p className="text-xl">{ai.status}</p>
+                              <div
+                                className={
+                                  "ml-5 w-5 h-5 rounded-full " +
+                                  (ai.status === "succeeded" ? "bg-green-400" :
+                                    ai.status === "failed" ? "bg-red-400" :
+                                      ai.status === "running" ? "bg-blue-400" :
+                                        "bg-gray-500")
+                                }
+                              ></div>
+                            </div>
                           </div>
                         </div>
                       </Link>

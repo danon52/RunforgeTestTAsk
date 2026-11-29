@@ -6,14 +6,21 @@ export default function AIpage() {
     const { id } = useParams()
 
     const [element, setElement] = useState([])
+    const [notFound, setNotfound] = useState(false)
+
     useEffect(() => {
         async function GetAboutInfo() {
-            const response = await fetch(`http://localhost:3001/runs/${id}`)
-            const data = await response.json()
-            setElement(data)
+            const response = await fetch(`/api/runs/${id}`)
+            if (!response.ok) {
+                setNotfound(true)
+            } else {
+                const data = await response.json()
+                setElement(data)
+                setNotfound(false)
+            }
+
         }
         GetAboutInfo()
-
     }, [id])
 
     console.log(element)
@@ -25,8 +32,10 @@ export default function AIpage() {
                     назад
                 </button>
             </Link>
-            {
-                <div className=" mt-20 p-5  flex text-3xl w-auto h-auto border-3 border-[#061A33] rounded-2xl">
+            {notFound ? (
+                <p className=" text-7xl font-bold flex justify-center">Запуск не найден </p>
+            ) :
+                < div className=" mt-20 p-5  flex text-3xl w-auto h-auto border-3 border-[#061A33] rounded-2xl">
 
                     <div className="" >
                         <p className="py-4">Id</p>
@@ -44,17 +53,29 @@ export default function AIpage() {
                         <p className="py-5">{element.name}</p>
                         <p>{element.repository}</p>
                         <p>{element.branch}</p>
-                        <p className="py-5">{element.status}</p>
-                        <p>{element.createdAt}</p>
+                        <div className="flex items-center">
+                            <p className="text-xl">{element.status}</p>
+                            <div
+                                className={
+                                    "ml-5 w-5 h-5 rounded-full " +
+                                    (element.status === "succeeded" ? "bg-green-400" :
+                                        element.status === "failed" ? "bg-red-400" :
+                                            element.status === "running" ? "bg-blue-400" :
+                                                "bg-gray-500")
+                                }
+                            ></div>
+                        </div>                        <p>{element.createdAt}</p>
                         <p className="py-5">{element.durationSeconds}</p>
                         <p>{element.result}</p>
-                        <p className="py-5">{element.logs}</p>
+                        {element.logs && element.logs.map((line, i) => (
+                            <p className="py-1" key={i}>{line}</p>
+                        ))}
 
                     </div>
 
                 </div>
 
             }
-        </div>
+        </div >
     )
 }
