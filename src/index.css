@@ -1,5 +1,28 @@
 @import "tailwindcss";
 
-body{
-  background-color: #061A33;
+
+:root {
+  --bg:       #f4f1eb;  /* фон страницы */
+  --bg-soft:  #faf8f4;
+  --surface:  #fffdfa;  /* карточки / шапка */
+  --surface2: #f7f4ee;
+  --surface3: #efebe4;
+  --line:     #ded9d0;  /* бордеры */
+  --line2:    #cfc8bd;
+  --text:     #171716;  /* почти чёрный тёплый */
+  --muted:    #68655f;
+  --dim:      #8b877f;
+  --accent:   #081a33;  /* navy, лого и primary */
+  --accent2:  #10294a;
+  --green:    #26815b;
+  --yellow:   #a87525;
+  --blue:     #526b82;
+  --red:      #b84d51;
+}
+h1, h2 , p {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-weight: 800;
+  letter-spacing: -0.022em; /* hero: -0.026em */
+  line-height: 1.06;        /* hero: 1.04 */
+  font-size-adjust: 0.49;
 }
