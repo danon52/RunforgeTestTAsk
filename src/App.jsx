@@ -11,10 +11,10 @@ export default function App() {
   const [status, setStatus] = useState("all")
   const [loading, setLoading] = useState(true)
 
-  const visible =
-    status === "all"
-      ? data
-      : data.filter((ai) => ai.status === status)
+  const [query, setQuery] = useState('')
+  const visible = data
+    .filter((ai) => status === "all" || ai.status === status)
+    .filter((ai) => ai.name.toLowerCase().includes(query.toLowerCase()))
 
   useEffect(() => {
     async function GetAgent() {
@@ -78,6 +78,7 @@ export default function App() {
                     <p className="text-xl text-gray-400 mb-5 ">RECENT RUNS</p>
                   </div>
                 </div>
+
                 <select value={status} onChange={(e) => setStatus(e.target.value)}>
                   <option value="all">all</option>
                   <option value="queued">queued</option>
@@ -85,7 +86,14 @@ export default function App() {
                   <option value="succeeded">succeeded</option>
                   <option value="failed">failed</option>
                 </select>
-
+                <div>
+                  <input
+                    type="text"
+                    value={query}
+                    placeholder="поиск по названию"
+                    onChange={(e) => setQuery(e.target.value)}
+                  />
+                </div>
                 <hr className="w-full" />
                 <div className="grid grid-cols-4 gap-5 mt-5 ">
                   {loading ? (
@@ -136,9 +144,7 @@ export default function App() {
         } />
         <Route path='/runs/:id' element={<AIpage />}>
         </Route>
-
       </Routes >
-
     </div >
   )
 }

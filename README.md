@@ -2,13 +2,24 @@
 
 # <p> This a test task for job title Frontend junior developer in a campony Runforge </p>
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# RunforgeTestTAsk
 
-Currently, two official plugins are available:
+# Stack
 
-# Manual to starting project
+- React
+- TailwindCss
+- React-Roiter
+- component libiraly shadcn
+- HTML/CSS
+- Worker
 
-## go over project
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite)
+![Tailwind](https://img.shields.io/badge/Tailwind-4-38BDF8?logo=tailwindcss)
+
+## Manual to starting project
+
+### go over project
 
 ### open terminal
 
@@ -33,19 +44,12 @@ This comadns up server in
 - loading skeleton
 - chked error 404 (in AIPage)
 - adaptation design
+- Search to name
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Test
 
-## React Compiler
+## Cheked in with one’s hands
 
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react)
-![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite)
-![Tailwind](https://img.shields.io/badge/Tailwind-4-38BDF8?logo=tailwindcss)
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-
-# RunforgeTestTAsk
+- filters to status - select if status 'failed' - only down else 'all' - all
+- Search - input Search to name - input correct name - have session if incorrect name - not found
+- about - click to card show information , button comback - list session
